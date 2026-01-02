@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Шпион - Игра</title>
+    <link rel="stylesheet" href="css.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Игра "Шпион"</h1>
+        
+        <div class="screen" id="setup">
+            <h2>Добавьте игроков</h2>
+            <input type="text" id="playerName" placeholder="Введите имя" autocomplete="off">
+            <button class="btn-primary" onclick="addPlayer()">Добавить игрока</button>
+            
+            <div class="players-list" id="playersList">
+            </div>
+            
+            <button class="btn-primary" onclick="startGame()" id="startBtn" disabled>Начать игру</button>
+            <button class="btn-secondary" onclick="resetGame()">Сбросить</button>
+        </div>
+        
+        <div class="screen" id="passScreen">
+            <h2>Передайте телефон</h2>
+            <div class="player-name-large" id="currentPlayerName"></div>
+            <p>Передайте телефон этому игроку</p>
+            
+            <div class="progress" id="progressDots">
+            </div>
+            
+            <button class="btn-primary" onclick="showCard()">Я получил телефон</button>
+        </div>
+        
+        <div class="screen" id="cardScreen">
+            <div class="player-card" id="playerCard">
+            </div>
+            <button class="btn-primary" onclick="nextPlayer()">Передать дальше</button>
+        </div>
+        
+        <div class="screen" id="endScreen">
+            <h2>Игра началась!</h2>
+            <div style="margin: 30px 0;">
+                <p>Все игроки посмотрели карты.</p>
+                <p>Теперь можно обсуждать и искать шпиона!</p>
+            </div>
+            <button class="btn-primary" onclick="resetGame()">Новая игра</button>
+        </div>
+    </div>
+
+    <script src="js.js"> </script>
+</body>
+</html>
